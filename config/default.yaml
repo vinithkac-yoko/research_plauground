@@ -1,0 +1,49 @@
+model:
+  vision_encoder:
+    type: clip          # clip | resnet
+    pretrained: openai/clip-vit-base-patch32
+    hidden_dim: 512
+    freeze: false
+  language_encoder:
+    type: clip          # clip | distilbert
+    pretrained: openai/clip-vit-base-patch32
+    hidden_dim: 512
+    freeze: false
+  fusion:
+    type: concat_mlp    # concat_mlp | cross_attn
+    hidden_dim: 512
+    dropout: 0.1
+  action_head:
+    type: mlp           # mlp | diffusion
+    hidden_dims: [512, 256, 128]
+    action_dim: 7
+    pred_horizon: 1
+    dropout: 0.1
+
+data:
+  root: data/
+  action_dim: 7
+  obs_horizon: 1
+  pred_horizon: 1
+  image_size: 224
+  batch_size: 32
+  num_workers: 4
+  pin_memory: true
+
+training:
+  max_epochs: 100
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-4
+  warmup_steps: 500
+  grad_clip: 1.0
+  mixed_precision: true
+  checkpoint_dir: checkpoints/
+  log_every_n_steps: 10
+  val_every_n_epochs: 5
+  save_top_k: 3
+
+experiment:
+  name: vla_baseline
+  tracking_uri: mlruns/
+  tags:
+    project: vla-playground

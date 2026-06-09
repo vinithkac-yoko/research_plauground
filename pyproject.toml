@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "vla-playground"
+version = "0.1.0"
+description = "VLA Model Research Playground — experiment, visualize, and iterate on Vision-Language-Action models"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*", "scripts*"]

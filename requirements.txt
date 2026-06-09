@@ -1,0 +1,30 @@
+# Core ML
+torch>=2.1.0
+torchvision>=0.16.0
+transformers>=4.40.0
+einops>=0.7.0
+accelerate>=0.27.0
+
+# Data
+numpy>=1.26.0
+pillow>=10.2.0
+h5py>=3.10.0
+pandas>=2.2.0
+scikit-learn>=1.4.0
+
+# Config
+omegaconf>=2.3.0
+
+# Experiment tracking
+mlflow>=2.11.0
+tensorboard>=2.16.0
+
+# Visualization & UI
+matplotlib>=3.8.0
+plotly>=5.19.0
+streamlit>=1.32.0
+
+# Utilities
+tqdm>=4.66.0
+rich>=13.7.0
+pytest>=8.0.0
